@@ -1,7 +1,8 @@
 document.addEventListener("DOMContentLoaded", function () {
   const revealOptions = {
     root: null,
-    threshold: 0.15
+    threshold: 0,                    
+    rootMargin: "0px 0px -8% 0px"    
   };
 
   const revealObserver = new IntersectionObserver(function (entries, observer) {
@@ -13,41 +14,11 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }, revealOptions);
 
-  const sections = document.querySelectorAll(".reveal-section");
-  sections.forEach(section => {
+  document.querySelectorAll(".reveal-section").forEach(section => {
     revealObserver.observe(section);
-  });
-
-
-  const navLinks = document.querySelectorAll(".nav-tabs a");
-
-  const navObserverOptions = {
-    root: null,
-    rootMargin: "-25% 0px -60% 0px",
-    threshold: 0
-  };
-
-  const navObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const currentId = entry.target.getAttribute("id");
-
-        
-        navLinks.forEach(link => {
-          link.classList.remove("active");
-          if (link.getAttribute("href") === `#${currentId}`) {
-            link.classList.add("active");
-          }
-        });
-      }
     });
-  }, navObserverOptions);
-
-  
-  document.querySelectorAll("section[id], .subsection[id]").forEach(section => {
-    navObserver.observe(section);
-  });
 });
+
 
 document.addEventListener("DOMContentLoaded", function () {
   const vid1 = document.getElementById("earth-vid-1");

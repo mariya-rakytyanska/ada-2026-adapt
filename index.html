@@ -9,6 +9,10 @@
     <link rel="preload" as="video" href="earth-optimitzed.mp4" type="video/mp4">
     
     <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body)"></script>
 </head>
 <body>
     <header class="hero">
@@ -36,9 +40,15 @@
         <a href="#1" class="active">Introduction</a>
         <a href="#1-1" class="nav-sub">Abstract</a>
         <a href="#1-2" class="nav-sub">Research questions</a>
-        <a href="#2">Basic analysis</a>
+        <a href="#1-3" class="nav-sub">Dataset</a>
+        <a href="#2">Primary analysis</a>
+        <a href="#2-1" class="nav-sub">Coverage & Distribution</a>
+        <a href="#2-2" class="nav-sub">Transitions</a>
+        <a href="#2-3" class="nav-sub">Distances</a>
         <a href="#3">Maps</a>
-        <a href="#4">Bar plot evolution</a>
+        <a href="#3-1" class="nav-sub">Distributions</a>
+        <a href="#3-2" class="nav-sub">Fluxes</a>
+        <a href="#4">Historical evolution</a>
         <a href="#5">Categories</a>
         <a href="#6">Conclusion</a>
     </nav>
@@ -62,14 +72,112 @@
                    <br>Going off of this broad question we will narrow it down to some smaller queries, revealing the many axes of our research : How are countries' articles linked to other regions and are these ties used? How does cultural relevance of countries and their regions evolve over time? Are some categories more relevant in a certain region or time span?
                 </p>
             </div>
+            <div id="1-3" class="subsection">
+                <h3>Dataset</h3>
+                <p>
+                We are going to be working on the Wikispeedia dataset dating from 2007. More specifically, we will restrict ourselves to data (?)
+                <br>We have decied to classify our dataset according the following categories : Country, Region, Continent, Historical Period, Category. For articles that do not have a geographical assignement or historical period that is intuitive we label it -1 and do not take the category into account. 
+                For some pages we decide to assign a broad category even if our classification is based on our opinion. This involves us making a personal decision that includes any biases we might have. We would like to stress the importance of the limits of our classification system and encourage users to question the analyses we might have.
+                </p>
+            </div>
         </section>
 
         <section id="2" class="reveal-section">
-            <h2>Basic analysis</h2>
+            <h2>Primary analysis</h2>
             <div class="chapter-body">
-            <p>
-               Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+            <div id="2-1" class="subsection">   
+            <h3>Coverage & Distribution</h3>
+            After classification, we can now perform some basic analysis to get to know our dataset. First we would like to know how well we managed to classify our data, to do so we will first consider the coverage of our data set.  
+            <figure class="article-plot">
+                <img src="images/2/2-1.png" alt="2-1">
+                <figcaption>Spatial and temporal coverage of dataset</figcaption>
+            </figure>
+            
+            <p>As you can see, we are able to link around 70% of our data to a geographic location but only about half of our data can be linked to a historical period. This is of course far from perfect but satisfactory for our purposes. We can now focus on the spacial and temporal assignements and see the precise distribution of article types. </p>
+            <div class="plot-row">
+            <figure class="article-plot thumb-left">
+                <img src="images/2/2-2.png" alt="2-2">
+                <figcaption>Nested pie chart of articles from each country</figcaption>
+            </figure>
+            <figure class="article-plot thumb-right">
+                <img src="images/2/2-3.png" alt="2-3">
+                <figcaption>Nested pie chart of articles from each world region</figcaption>
+            </figure>
+            </div>
+            <figure class="article-plot thumb-right">
+                <img src="images/2/2-4.png" alt="2-4">
+                <figcaption>Nested pie chart of articles by time period</figcaption>
+            </figure>
+            <p>We can see that the distribution of our articles is quite uneven. The United States (644) and United Kingdom (641) represent the vast majority of articles.
+                The runners-up are Germany, France, Italy, India among others with less articles. 
+                <br> Focusing now on the regions we see that North America (740) and Northern Europe (744) are the regions with the most articles.
+                <br>If we look at the data that we have of continents, Europe is the most represented
+                part (1373) followed by North America (740), Asia (473) and Africa (243). 
+                <br> If we turn to the time period, we can see that here the data is skewed towards recent historical periods. The 20th century (903) is by far the most represented with the 1940s (114) having the 
+                most articles. We can also note that the 19th century (429) is the second most represented period, showing us a focus towards the modern era. 
+                From these values we can notice that our data is biased towards Europe and English-speaking countries.
             </p>
+            </div>
+            <div style="clear: both;"></div>
+            Furthermore, the modern era is the most represented period out of all. This may suggest that the dataset is more keen on depicting data that represents the origin and language of the people that wrote the articles.
+            <div id="2-2" class="subsection">
+            <h3>Transitions</h3>
+            We would now like to analyze the transitions that players can have between different spatial and temporal sub-sections. 
+            Indeed, do players tend to stay in the same country or century, or do they switch often? If it is the latter, what can we say about these external transitions?
+            To answer these questioin , we compare the share of same-label transitions among clicks, \(p_c\), with the share among all available links, \(p_l\). 
+            <br>We set : \[ p_c = \frac{k_c}{n_c}, \qquad p_l = \frac{k_l}{n_l} \] with  \(k\) is the number of transitions that stay in the same label and \(n\) the number of transitions with known labels. We also define \[ \hat{p} = \frac{k_c + k_l}{n_c + n_l} \] Which gives us our statistic : 
+            <br><div class="formula">\[ z = \frac{p_c - p_l} {\sqrt{\hat{p}\,(1-\hat{p})\left(\frac{1}{n_c} + \frac{1}{n_l}\right)}} \]</div>
+            <p>with the two-sided p-value \(p = 2\,\bigl(1 - \Phi(|z|)\bigr)\), where \(\Phi\) is the standard normal cumulative distribution function.</p>
+            <br>A ratio above 1 means players stay in the same region or period more often. than the links alone would predict, and a ratio below 1 means they leave more often.
+            <figure class="article-plot">
+                <img src="images/2/2-5.png" alt="2-5">
+                <figcaption>Percentage of transitions (clicks) between regions and ratio of the click share to the link share (right). Rows are source regions and columns are destination regions. </figcaption>
+            </figure>
+            Thus, we notice that players tend to stay within the same region. The most frequented destination is the region the player is currently in, ranging from 43% for CA to 80% for Europe.
+            On the right we also compare 
+            <br> When players do leave the region they were in it is usually to transition over to Europe or North America. From the plot on the right we can say that relative to the links available North America is over-selected 
+            while Europe isn't used as expected. 
+            <figure class="article-plot">
+                <img src="images/2/2-7.png" alt="2-7">
+                <figcaption>Percentage of transitions (clicks) between time periods and ratio of the click share to the link share (right). Rows are source periods and columns are destination periods. </figcaption>
+            </figure>
+            From the historical analysis we can gather that players also tend to stay within the same period, particularly in the Pre-human Era (66%), Antiquity (64%) and 1950-Tdoay (64%).
+            </div>
+
+            <div id="2-3" class="subsection">
+            <h3>Distances</h3>
+            We now turn to how far players jump when they leave a country, measuring the distance in kilometres between the two articles of each click. 
+            We compare it with the distance of all available links, then look at how it evolves along a path and how it affects the difficulty of a game.
+            <figure class="article-plot">
+                <img src="images/2/2-6.png" alt="2-6">
+                <figcaption>Distribution of the distance (km) between the countries of the source and destination articles</figcaption>
+            </figure>
+            From this we notice that the two distributions are quite similar, but clicks are slightly longer than links: the median distance is 4083 km for clicks and 3785 km for links. 
+            The difference comes mainly from a peak around 5000 to 6000 km, which holds about 16% of the clicks but only 11% of the links. 
+            This peak is the distance between the USA and the UK, the most used pair of countries (2417 clicks from USA to GBR and 2024 from GBR to USA), followed by GBR and FRA. 
+            From this we can gather that when players leave a country, they often jump between the two big hubs.
+            Now, for the finished paths, we compute at each step the distance to the target (in km and in time), and we average it depending on the position in the path with 0 being start and 1 being end. We remove the last step because it is the target itself.
+            <figure class="article-plot">
+                <img src="images/2/2-8.png" alt="2-6">
+                <figcaption>Average distance to the target country (left) and average time difference to the target (right) as a function of the relative position in the path</figcaption>
+            </figure>
+            As you can see both curves decrease, so players do get closer to the target during the game, in space and in time. 
+            The distance to the target country goes from about 6800 km at the start to about 4500 km near the end. 
+            It does not reach 0 and even rises slightly in the last bin, so players usually do not reach the target's country before the last click. 
+            The time difference falls more regularly and so seems to to guide the transitions more than geography does. 
+            <br>Finally, we look at the distance (km and time) between source and target, and compare it with the number of clicks and the success rate.
+            <figure class="article-plot">
+                <img src="images/2/2-9.png" alt="2-6">
+                <figcaption>: Success rate (top) and mean number of clicks of finished games (bottom) as a function of the distance in km between the source and target countries (left) and of the time difference between source and target (right)</figcaption>
+            </figure>
+            From this we notice that the distance in km has no clear effect on the difficulty of a game. 
+            The success rate stays between 68% and 72% and the mean number of clicks between 4.8 and 5.7 in all groups, without a downward trend. 
+            The correlation between distance and number of clicks is significant but very small (Spearman ρ = 0.08). 
+            However, the time difference matters more: games where source and target are in the same period are the shortest (4.8 clicks), and games with a large gap need around 6.5 clicks. 
+            Finally, being on the same continent also shortens a game (4.7 vs 5.6 clicks), although it does not change the success rate significantly (68.6% vs 67.8%).
+            </div>
+            <br>
+            To conclude this section let us look back on the discoveries that we have made so far. CONCLUSION
             </div>
         </section>
 
@@ -79,17 +187,33 @@
             <p>
                 Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
             </p>
+
+            <div id="3-1" class="subsection">
+            <h3>Distributions</h3>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
             <figure class="article-plot" style="margin-left:0;margin-right:0;">
-                <iframe src="plots/map.html"
+                <iframe src="plots/map1.html"
                         class="plot-full"
                         title="Map"></iframe>
                 <figcaption>Map</figcaption>
             </figure>
             </div>
+
+            <div id="3-2" class="subsection">
+            <h3>Fluxes</h3>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+            <figure class="article-plot" style="margin-left:0;margin-right:0;">
+                <iframe src="plots/map1.html"
+                        class="plot-full"
+                        title="Map"></iframe>
+                <figcaption>Map</figcaption>
+            </figure>
+            </div>
+            </div>
         </section>
             
         <section id="4" class="reveal-section">
-            <h2>Bar plot evolution</h2>
+            <h2>Historical evolution</h2>
             <div class="chapter-body">
             <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
             </div>
@@ -112,9 +236,9 @@
         </section>
         
         <section id="more" class="reveal-section">
-            <h2>Afterword</h2>
+            <h2>See also</h2>
             <p>
-               Text
+               Here we put our names 
             </p>
         </section>
 

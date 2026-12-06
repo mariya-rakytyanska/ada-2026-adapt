@@ -146,6 +146,12 @@ header {
     border: 1px solid var(--wiki-border);
 }
 
+.wiki-article img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
 .nav-tabs {
     position: sticky;
     top: 24px;
@@ -262,6 +268,15 @@ header {
     padding-top: 0;
 }
 
+.formula {
+      margin: 1em 0;
+      padding: 0.4em 1em;
+      background: #f7f7f9;
+      border-left: 3px solid #4c78a8;
+      border-radius: 4px;
+      overflow-x: auto;
+    }
+
 .reveal-section p,
 .chapter-body p {
     max-width: none;
@@ -281,10 +296,58 @@ header {
 .reveal-section a:hover   { text-decoration: underline; }
 
 .article-plot {
+    box-sizing: border-box;
+    max-width: 100%;
     margin: 1em 0 1.5em;
     padding: 6px;
     background-color: var(--wiki-page-bg);
-    border: 1px solid var(--wiki-border);
+    border: 1px solid #c8ccd1;
+}
+
+.article-plot img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border: 1px solid #c8ccd1;
+    background-color: #fff;
+}
+
+.article-plot.thumb-right {
+    float: right;
+    clear: right;
+    width: 45%;
+    max-width: 500px;
+    margin: 0.4em 0 1em 1.4em;
+}
+
+.article-plot.thumb-left {
+    float: left;
+    clear: left;
+    width: 45%;
+    max-width: 500px;
+    margin: 1.4em 0 1em 0.4em;
+}
+
+@media (max-width: 600px) {
+    .article-plot.thumb-right {
+        float: none;
+        width: 100%;
+        margin: 1em 0;
+    }
+}
+
+.plot-row {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    clear: both;               
+}
+
+.plot-row .article-plot {
+    flex: 1 1 0;              
+    min-width: 0;            
+    margin: 1em 0;
 }
 
 .article-plot figcaption,
@@ -324,6 +387,9 @@ header {
     }
     .reveal-section > h2 {
         font-size: 1.5rem;
+    }
+    .plot-row {
+        flex-direction: column;  
     }
 }
 
