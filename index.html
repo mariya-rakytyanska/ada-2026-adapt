@@ -41,6 +41,7 @@
         <a href="#1-1" class="nav-sub">Abstract</a>
         <a href="#1-2" class="nav-sub">Research questions</a>
         <a href="#1-3" class="nav-sub">Dataset</a>
+        <a href="#1-4" class="nav-sub">IP Clustering & CI</a>
         <a href="#2">Primary analysis</a>
         <a href="#2-1" class="nav-sub">Coverage & Distribution</a>
         <a href="#2-2" class="nav-sub">Transitions</a>
@@ -75,9 +76,18 @@
             <div id="1-3" class="subsection">
                 <h3>Dataset</h3>
                 <p>
-                We are going to be working on the Wikispeedia dataset dating from 2007. More specifically, we will restrict ourselves to data (?)
+                We are going to be working on the Wikispeedia dataset dating from 2007. More specifically, we will restrict comparisons to 7 Feb 2011 onward for successfull paths.
                 <br>We have decied to classify our dataset according the following categories : Country, Region, Continent, Historical Period, Category. For articles that do not have a geographical assignement or historical period that is intuitive we label it -1 and do not take the category into account. 
                 For some pages we decide to assign a broad category even if our classification is based on our opinion. This involves us making a personal decision that includes any biases we might have. We would like to stress the importance of the limits of our classification system and encourage users to question the analyses we might have.
+                </p>
+            </div>
+            <div id="1-4" class="subsection">
+                <h3>IP Clustering & CI</h3>
+                <p>
+                Not actual text just placeholder with formulas. 
+                <br>We set : \[ p_c = \frac{k_c}{n_c}, \qquad p_l = \frac{k_l}{n_l} \] with  \(k\) is the number of transitions that stay in the same label and \(n\) the number of transitions with known labels. We also define \[ \hat{p} = \frac{k_c + k_l}{n_c + n_l} \] Which gives us our statistic : 
+                <br><div class="formula">\[ z = \frac{p_c - p_l} {\sqrt{\hat{p}\,(1-\hat{p})\left(\frac{1}{n_c} + \frac{1}{n_l}\right)}} \]</div>
+                <p>with the two-sided p-value \(p = 2\,\bigl(1 - \Phi(|z|)\bigr)\), where \(\Phi\) is the standard normal cumulative distribution function.</p>
                 </p>
             </div>
         </section>
@@ -124,24 +134,24 @@
             <h3>Transitions</h3>
             We would now like to analyze the transitions that players can have between different spatial and temporal sub-sections. 
             Indeed, do players tend to stay in the same country or century, or do they switch often? If it is the latter, what can we say about these external transitions?
-            To answer these questioin , we compare the share of same-label transitions among clicks, \(p_c\), with the share among all available links, \(p_l\). 
-            <br>We set : \[ p_c = \frac{k_c}{n_c}, \qquad p_l = \frac{k_l}{n_l} \] with  \(k\) is the number of transitions that stay in the same label and \(n\) the number of transitions with known labels. We also define \[ \hat{p} = \frac{k_c + k_l}{n_c + n_l} \] Which gives us our statistic : 
-            <br><div class="formula">\[ z = \frac{p_c - p_l} {\sqrt{\hat{p}\,(1-\hat{p})\left(\frac{1}{n_c} + \frac{1}{n_l}\right)}} \]</div>
-            <p>with the two-sided p-value \(p = 2\,\bigl(1 - \Phi(|z|)\bigr)\), where \(\Phi\) is the standard normal cumulative distribution function.</p>
-            <br>A ratio above 1 means players stay in the same region or period more often. than the links alone would predict, and a ratio below 1 means they leave more often.
+            <br> To answer these question, we compare the share of same-label transitions among clicks, with the share among all available links.
             <figure class="article-plot">
                 <img src="images/2/2-5.png" alt="2-5">
-                <figcaption>Percentage of transitions (clicks) between regions and ratio of the click share to the link share (right). Rows are source regions and columns are destination regions. </figcaption>
+                <figcaption>Percentage of transitions (clicks) between regions and ratio of the click share to the link share (right). Rows are source regions and columns are destination regions. Cells with * indicate p < 0.05 for 95% IP-Clustered CI.</figcaption>
             </figure>
-            Thus, we notice that players tend to stay within the same region. The most frequented destination is the region the player is currently in, ranging from 43% for CA to 80% for Europe.
+            For the right graph ratio above 1 means players stay in the same region or period more often than the links alone would predict, and a ratio below 1 means they leave more often.
+            <br>Thus, we notice that players tend to stay within the same region. The most frequented destination is the region the player is currently in, ranging from 43% for Central America to 80% for Europe.
             On the right we also compare 
             <br> When players do leave the region they were in it is usually to transition over to Europe or North America. From the plot on the right we can say that relative to the links available North America is over-selected 
             while Europe isn't used as expected. 
+            <br>We can also notice here an unexpected statistic, the ratio between Africa and Central America stands at 2.06. 
+            Looking into the data will give us that this value corresponds to the transition between the pages <a href="https://en.wikipedia.org/wiki/Pyramid">Pyramid</a> -> <a href="https://en.wikipedia.org/wiki/Mexico">Mexico</a> which is useful for pages that lead to the <a href="https://en.wikipedia.org/wiki/Bean">Bean</a> page.
             <figure class="article-plot">
                 <img src="images/2/2-7.png" alt="2-7">
-                <figcaption>Percentage of transitions (clicks) between time periods and ratio of the click share to the link share (right). Rows are source periods and columns are destination periods. </figcaption>
+                <figcaption>Percentage of transitions (clicks) between time periods and ratio of the click share to the link share (right). Rows are source periods and columns are destination periods. Cells with * indicate p < 0.05 for 95% IP-Clustered CI.</figcaption>
             </figure>
-            From the historical analysis we can gather that players also tend to stay within the same period, particularly in the Pre-human Era (66%), Antiquity (64%) and 1950-Tdoay (64%).
+            From the historical analysis we can gather that players also tend to stay within the same period, particularly in the Before Earth (66%), Antiquity (64%) and 1950-Tdoay (64%). 
+            Crucially, comparing against available links on visited pages removes the apparent over-selection of 1950-Today from pre-1900 eras : visited pages already contain many links to modern articles.
             </div>
 
             <div id="2-3" class="subsection">
@@ -150,34 +160,36 @@
             We compare it with the distance of all available links, then look at how it evolves along a path and how it affects the difficulty of a game.
             <figure class="article-plot">
                 <img src="images/2/2-6.png" alt="2-6">
-                <figcaption>Distribution of the distance (km) between the countries of the source and destination articles</figcaption>
+                <figcaption>Distribution of the distance (km) between the countries of the source and destination articles (IP CLustered)</figcaption>
             </figure>
-            From this we notice that the two distributions are quite similar, but clicks are slightly longer than links: the median distance is 4083 km for clicks and 3785 km for links. 
-            The difference comes mainly from a peak around 5000 to 6000 km, which holds about 16% of the clicks but only 11% of the links. 
-            This peak is the distance between the USA and the UK, the most used pair of countries (2417 clicks from USA to GBR and 2024 from GBR to USA), followed by GBR and FRA. 
+            From this we notice that the two distributions are quite similar, but clicks are slightly longer than links: the median distance is 4819 km for clicks and 4609 km for links. 
+            The difference comes mainly from a peak aroun 6800 km which comes from the distance between the USA and the UK, the most used pair of countries (2417 clicks from USA to GBR and 2024 from GBR to USA), followed by GBR and FRA. 
             From this we can gather that when players leave a country, they often jump between the two big hubs.
             Now, for the finished paths, we compute at each step the distance to the target (in km and in time), and we average it depending on the position in the path with 0 being start and 1 being end. We remove the last step because it is the target itself.
             <figure class="article-plot">
                 <img src="images/2/2-8.png" alt="2-6">
-                <figcaption>Average distance to the target country (left) and average time difference to the target (right) as a function of the relative position in the path</figcaption>
+                <figcaption>Average distance to the target country (left) and average time difference to the target (right) as a function of the relative position in the path (95% IP-Clustered CI)</figcaption>
             </figure>
             As you can see both curves decrease, so players do get closer to the target during the game, in space and in time. 
-            The distance to the target country goes from about 6800 km at the start to about 4500 km near the end. 
+            The distance to the target country goes from about 655 km at the start to about 1500 km near the end. 
             It does not reach 0 and even rises slightly in the last bin, so players usually do not reach the target's country before the last click. 
-            The time difference falls more regularly and so seems to to guide the transitions more than geography does. 
+            <br> We can also note that the confidence intervals widen near the end of the path.
+            <br>The time difference falls more regularly and so seems to to guide the transitions more than geography does. 
             <br>Finally, we look at the distance (km and time) between source and target, and compare it with the number of clicks and the success rate.
             <figure class="article-plot">
                 <img src="images/2/2-9.png" alt="2-6">
-                <figcaption>: Success rate (top) and mean number of clicks of finished games (bottom) as a function of the distance in km between the source and target countries (left) and of the time difference between source and target (right)</figcaption>
+                <figcaption>Success rate (top) and mean number of clicks of finished games (bottom) as a function of the distance in km between the source and target countries (left) and of the time difference between source and target (right) with IP-clustered uncertainty</figcaption>
             </figure>
-            From this we notice that the distance in km has no clear effect on the difficulty of a game. 
-            The success rate stays between 68% and 72% and the mean number of clicks between 4.8 and 5.7 in all groups, without a downward trend. 
-            The correlation between distance and number of clicks is significant but very small (Spearman ρ = 0.08). 
-            However, the time difference matters more: games where source and target are in the same period are the shortest (4.8 clicks), and games with a large gap need around 6.5 clicks. 
-            Finally, being on the same continent also shortens a game (4.7 vs 5.6 clicks), although it does not change the success rate significantly (68.6% vs 67.8%).
+            We find that the distance in km has no clear effect on whether a game succeeds, but it does affect how long finished games take.
+            The success rate stays around 46%–50% across distance quintiles, but the mean number of clicks in finished games increases from 4.47 in the closest quintile to 5.57 in the farthest.
+            The time difference has a larger effect on game length: finished games where source and target are in the same period need 4.61 clicks on average, while games with a gap of 14–17 steps need around 6.3–7.2 clicks.
+            Success rates across time gaps fluctuate between about 41% and 52% with wide intervals so we see no clear effect on success.
             </div>
             <br>
-            To conclude this section let us look back on the discoveries that we have made so far. CONCLUSION
+            To conclude this section let us look back on the discoveries that we have made so far. 
+            The dataset of articles is heavily skewed toward modern history and Western regions like Europe, the United States, and the United Kingdom. 
+            When navigating between articles, players tend to stay within the same geographic region or historical period, though they frequently jump between the tow major hubs (USA and the UK). 
+            Overall, players steadily close both spatial and temporal gaps as they approach their target, with historical periods having more impact than geography.
             </div>
         </section>
 
